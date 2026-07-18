@@ -1,0 +1,16 @@
+{
+  "name": "subscription-invoice-portal",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "latest",
+    "@netlify/database": "latest",
+    "@netlify/functions": "latest",
+    "drizzle-orm": "beta"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "drizzle-kit": "beta",
+    "typescript": "latest"
+  }
+}

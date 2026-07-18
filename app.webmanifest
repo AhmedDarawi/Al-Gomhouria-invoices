@@ -1,0 +1,15 @@
+{
+  "name": "بوابة الاشتراكات",
+  "short_name": "الاشتراكات",
+  "description": "إرسال ومتابعة فواتير الاشتراكات",
+  "lang": "ar-EG",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3efe5",
+  "theme_color": "#123f4a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

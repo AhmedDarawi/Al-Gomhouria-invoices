@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123f4a">
+  <meta name="description" content="بوابة آمنة لإرسال ومتابعة فواتير الاشتراكات">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="الاشتراكات">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>بوابة الاشتراكات</title>
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-mark">ش</div>
+    <p>بوابة الاشتراكات</p>
+  </div>
+
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">خدمة التحصيل الرقمية</p>
+      <h1 id="pageTitle">إرسال فاتورة</h1>
+    </div>
+    <div class="header-mark" aria-hidden="true">ش</div>
+  </header>
+
+  <main class="app-shell" id="appShell">
+    <section class="page active" id="page-submit" data-title="إرسال فاتورة">
+      <div class="hero-panel">
+        <div>
+          <span class="hero-kicker">خطوة واحدة فقط</span>
+          <h2>أرسل فاتورتك<br>وتابعها بسهولة</h2>
+          <p>احتفظ برقم اشتراكك لمتابعة حالة المراجعة والمبلغ المعتمد.</p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span>موثّق</span>
+          <strong>✓</strong>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="section-heading">
+          <div>
+            <span class="step-number">01</span>
+            <h3>بيانات المشترك</h3>
+          </div>
+          <p>جميع الحقول مطلوبة</p>
+        </div>
+
+        <form id="invoiceForm" novalidate>
+          <div class="field">
+            <label for="fullName">الاسم الكامل</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" minlength="3" placeholder="الاسم الثلاثي" required>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="subscriptionNumber">رقم الاشتراك</label>
+              <input id="subscriptionNumber" name="subscriptionNumber" type="text" inputmode="numeric" placeholder="مثال: 18452" required>
+            </div>
+            <div class="field">
+              <label for="phone">رقم الهاتف</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="01[0125][0-9]{8}" placeholder="01XXXXXXXXX" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="department">الإدارة</label>
+            <select id="department" name="department" required>
+              <option value="">اختر الإدارة</option>
+              <option value="الجمهورية">الجمهورية</option>
+              <option value="الشرقية">الشرقية</option>
+              <option value="المصرية">المصرية</option>
+              <option value="التوزيع">التوزيع</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>صورة الفاتورة</label>
+            <label class="upload-zone" for="attachment" id="uploadZone">
+              <input id="attachment" name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong id="uploadTitle">اضغط لاختيار الملف</strong>
+              <small id="uploadHint">JPG أو PNG أو WEBP أو PDF — بحد أقصى 5 ميجابايت</small>
+            </label>
+          </div>
+
+          <button class="primary-button" id="submitButton" type="submit">
+            <span>إرسال للمراجعة</span>
+            <span aria-hidden="true">←</span>
+          </button>
+        </form>
+
+        <div class="success-state" id="successState" hidden>
+          <div class="success-seal">✓</div>
+          <p class="eyebrow">تم الاستلام بنجاح</p>
+          <h3>فاتورتك الآن قيد المراجعة</h3>
+          <p>يمكنك متابعة حالتها باستخدام رقم الاشتراك:</p>
+          <strong class="tracking-number" id="submittedNumber"></strong>
+          <button class="primary-button" id="trackSubmitted" type="button">متابعة الفاتورة</button>
+          <button class="text-button" id="submitAnother" type="button">إرسال فاتورة أخرى</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-track" data-title="تتبع الفاتورة">
+      <div class="page-intro">
+        <span class="step-number">02</span>
+        <p class="eyebrow">استعلام فوري</p>
+        <h2>أين وصلت فاتورتك؟</h2>
+        <p>أدخل رقم الاشتراك لعرض أحدث فاتورة مسجلة وحالتها الحالية.</p>
+      </div>
+
+      <div class="content-card compact-card">
+        <form class="search-form" id="trackForm">
+          <div class="field search-field">
+            <label for="trackNumber">رقم الاشتراك</label>
+            <input id="trackNumber" type="search" inputmode="numeric" placeholder="اكتب الرقم هنا" required>
+          </div>
+          <button class="square-button" type="submit" aria-label="بحث">←</button>
+        </form>
+        <div class="result-area" id="trackResult">
+          <div class="empty-state">
+            <span>⌕</span>
+            <p>تظهر نتيجة المتابعة هنا</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-admin" data-title="دخول المالك">
+      <div class="admin-hero">
+        <div class="lock-emblem" aria-hidden="true">◆</div>
+        <p class="eyebrow">منطقة خاصة</p>
+        <h2>لوحة إدارة التحصيل</h2>
+        <p>الدخول متاح للمسؤول المخوّل فقط.</p>
+      </div>
+      <div class="content-card compact-card admin-login-card">
+        <form id="adminLoginForm">
+          <div class="field">
+            <label for="adminPassword">كلمة المرور</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <button class="primary-button dark-button" id="loginButton" type="submit">دخول آمن</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page dashboard-page" id="page-dashboard" data-title="لوحة التحكم">
+      <div class="dashboard-toolbar">
+        <div>
+          <p class="eyebrow">نظرة عامة</p>
+          <h2>حركة الفواتير</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button class="icon-button" id="exportButton" type="button" title="تصدير CSV">⇩</button>
+          <button class="icon-button danger-icon" id="logoutButton" type="button" title="تسجيل الخروج">↪</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="dashboard-filters">
+        <div class="field">
+          <label for="statusFilter">الحالة</label>
+          <select id="statusFilter">
+            <option value="all">كل الحالات</option>
+            <option value="pending">قيد المراجعة</option>
+            <option value="approved">مقبولة</option>
+            <option value="rejected">مرفوضة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="departmentFilter">الإدارة</label>
+          <select id="departmentFilter">
+            <option value="all">كل الإدارات</option>
+            <option value="الجمهورية">الجمهورية</option>
+            <option value="الشرقية">الشرقية</option>
+            <option value="المصرية">المصرية</option>
+            <option value="التوزيع">التوزيع</option>
+          </select>
+        </div>
+        <div class="field search-wide">
+          <label for="adminSearch">بحث</label>
+          <input id="adminSearch" type="search" placeholder="الاسم أو رقم الاشتراك">
+        </div>
+      </div>
+
+      <div class="invoice-list" id="invoiceList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="التنقل الرئيسي">
+    <button class="nav-button active" type="button" data-page="submit">
+      <span class="nav-symbol">＋</span><span>إرسال</span>
+    </button>
+    <button class="nav-button" type="button" data-page="track">
+      <span class="nav-symbol">⌕</span><span>تتبع</span>
+    </button>
+    <button class="nav-button" type="button" data-page="admin">
+      <span class="nav-symbol">◆</span><span>المالك</span>
+    </button>
+  </nav>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

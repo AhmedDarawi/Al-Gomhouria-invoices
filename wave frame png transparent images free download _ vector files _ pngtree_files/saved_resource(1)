@@ -1,0 +1,43 @@
+
+var ftGUID_8833730="63196E3C47CBA8";
+var ftConfID_8833730="0";
+var ftParams_8833730="ftx=&fty=&ftadz=&ftscw=&ft_custom=&ftOBA=1&ft_ifb=1&ft_domain=pngtree.com&ft_agentEnv=0&ft_referrer=https%3A%2F%2Fpngtree.com%2Fso%2Fwave-frame&gdpr=&gdpr_consent=&us_privacy=${US_PRIVACY}&ft_partnerimpid=ABAjH0iyu5J3hNGRy4D6yAhO-aIE&bundle_id=&site_url=https://pngtree.com/so/wave-frame&pub_id=1&sup_platform=1&cachebuster=7536.613329909181";
+var ftKeyword_8833730="";
+var ftCustom_8833730="";
+var ftSection_8833730="";
+var ftSegment_8833730="";
+var ftSegmentList_8833730=[];
+var ftRuleMatch_8833730="0";
+var ftTimestamp_8833730="1745163385";
+var ftGeoC2_8833730="eg";
+var ftGeoState_8833730="c";
+var ftGeoCity_8833730="al-qtamyah";
+var ftISP_8833730="vodafone data";
+var ftSpeed_8833730="mobile";
+var ftConnType_8833730="mobile";
+var ftDMA_8833730="-1";
+var ftLong_8833730="31.4";
+var ftLat_8833730="29.98";
+var ftPostal_8833730="11936";
+var ftTimeZone_8833730="+200";
+var ftMobileCarrier_8833730="vodafone";
+var ftImp8833730 = {};
+ftImp8833730.privacy = "x";
+ftImp8833730.guidAge = "0";
+ftImp8833730.impID = "8E8F0FD2-BED8-80FE-6E10-5DFC1672CB94";
+ftImp8833730.duid = "FT:63196E3C47CBA8";
+
+ftImp8833730.ft_tpplid = "";
+ftImp8833730.ft_c = {};
+ftImp8833730.gdpr = "";
+ftImp8833730.gdpr_consent = "";
+ftImp8833730.gdpr_pd = "";
+ftImp8833730.oob_consent = "";
+ftImp8833730.gdprStoredConsent = "";
+ftImp8833730.us_privacy = "!!US_PRIVACY!";
+ftImp8833730.gpc = "";
+
+var ftCreativeId_8833730 = "4961586";
+document.write('<scr'+'ipt src="https://ajs-assets.ftstatic.com/ftUtils.js" id="ftscript_m8833730" name="ftscript_m8833730"></scr'+'ipt>');window.fTChecker=window.fTChecker||function(id){if(!id)return false;id=""+id;if(window.hasOwnProperty("ftUtils")){window["ft"+id]=Object.assign({},window.ftUtils.common);window["ft"+id].getBannerConfig(id)}else(function(id){window.setTimeout(function(){window.fTChecker(id)},50)})(id)};window.fTChecker("8833730");
+
+

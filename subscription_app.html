@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الاشتراكات - مؤسسة الجمهورية والشرقية والمصرية والتوزيع</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #2e86c1;
+            --accent-color: #f39c12;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+        }
+        
+        body { 
+            padding-top: 20px; 
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        
+        .hidden { display: none; }
+        
+        .invoice-img { 
+            max-width: 80px; 
+            cursor: pointer; 
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        
+        .invoice-img:hover {
+            transform: scale(1.1);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border: none;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-primary-custom:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 134, 193, 0.4);
+        }
+        
+        .status-badge {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5em;
+        }
+        
+        .notification-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.6em;
+            font-weight: bold;
+        }
+        
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            min-width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+        }
+        
+        .tracking-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .status-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .status-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .status-step.active {
+            opacity: 1;
+        }
+        
+        .status-step .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.5em;
+        }
+        
+        .nav-pills .nav-link {
+            border-radius: 20px;
+            margin: 0 5px;
+        }
+        
+        .nav-pills .nav-link.active {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- شريط التنقل -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#" onclick="showSection('userFormSection')">
+                    <i class="fas fa-file-invoice"></i> إرسال فاتورة
+                </a>
+                <div class="d-flex">
+                    <button class="btn btn-outline-info me-2" onclick="showSection('trackingSection')">
+                        <i class="fas fa-search"></i> تتبع الفاتورة
+                    </button>
+                    <button class="btn btn-outline-light" onclick="showSection('adminLoginSection')">
+                        <i class="fas fa-lock"></i> لوحة المالك
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- الإشعارات المنبثقة -->
+        <div id="notificationToast" class="toast notification-toast hidden" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-bell me-2"></i>
+                <strong class="me-auto" id="toastTitle">إشعار</strong>
+                <button type="button" class="btn-close" onclick="hideNotification()"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+
+        <!-- رسائل التنبيه -->
+        <div id="messageBox"></div>
+
+        <!-- نموذج المستخدم -->
+        <div id="userFormSection">
+            <div class="card card-custom">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <h2 class="mb-2">
+                            <i class="fas fa-building"></i> نظام الاشتراكات الشهرية
+                        </h2>
+                        <p class="text-muted">الجمهورية | الشرقية | المصرية | التوزيع</p>
+                        <hr>
+                        <h4><i class="fas fa-upload"></i> إرسال فاتورة الاشتراك الشهري</h4>
+                    </div>
+                    
+                    <form id="invoiceForm" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">👤 الاسم الكامل</label>
+                                <input type="text" class="form-control form-control-lg" id="fullName" 
+                                       placeholder="أدخل الاسم الثلاثي" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">🔢 رقم الاشتراك</label>
+                                <input type="text" class="form-control form-control-lg" id="subNumber" 
+                                       placeholder="رقم الاشتراك الخاص بك" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">📱 رقم الهاتف</label>
+                                <input type="tel" class="form-control form-control-lg" id="phone" 
+                                       placeholder="01XXXXXXXXX" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">🏢 الإدارة التابع لها</label>
+                                <select class="form-select form-select-lg" id="department" required>
+                                    <option value="">اختر الإدارة...</option>
+                                    <option value="الجمهورية">🗞️ الجمهورية</option>
+                                    <option value="الشرقية">📰 الشرقية</option>
+                                    <option value="المصرية">📋 المصرية</option>
+                                    <option value="التوزيع">🚚 التوزيع</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">📎 صورة فاتورة الدفع الشهري</label>
+                            <input class="form-control form-control-lg" type="file" id="invoiceImage" 
+                                   accept="image/*,.pdf" required>
+                            <small class="text-muted">📌 يسمح بالصور (JPG, PNG) وملفات PDF - الحد الأقصى 5 ميغابايت</small>
+                            <div class="mt-2 p-3 bg-light rounded" id="filePreview" style="display: none;">
+                                <strong>معاينة:</strong> <span id="fileName"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <strong>💡 ملاحظة:</strong> بعد إرسال الفاتورة، يمكنك متابعة حالتها من خلال 
+                            <a href="#" onclick="showSection('trackingSection')" class="alert-link">صفحة تتبع الفاتورة</a>
+                            باستخدام رقم الاشتراك.
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary-custom w-100 btn-lg">
+                            <i class="fas fa-paper-plane"></i> إرسال الفاتورة وتأكيد الدفع
+                        </button>
+                    </form>
+                    
+                    <div id="successMessage" class="alert alert-success mt-4 hidden">
+                        <h5><i class="fas fa-check-circle"></i> تم إرسال الفاتورة بنجاح!</h5>
+                        <p>رقم التتبع الخاص بك: <strong id="trackingNumber" class="text-primary"></strong></p>
+                        <p>سيتم مراجعة فاتورتك قريباً. يمكنك متابعة الحالة من خلال صفحة تتبع الفاتورة.</p>
+                        <div class="mt-3">
+                            <button class="btn btn-success me-2" onclick="showSection('trackingSection'); document.getElementById('trackSubNumber').value = document.getElementById('subNumber').value; trackInvoice();">
+                                <i class="fas fa-search"></i> تتبع الفاتورة الآن
+                            </button>
+                            <button class="btn btn-outline-success" onclick="location.reload()">
+                                <i class="fas fa-plus"></i> إرسال فاتورة أخرى
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة تتبع الفاتورة -->
+        <div id="trackingSection" class="hidden">
+            <div class="card card-custom">
+                <div class="card-body p-4">
+                    <h3 class="mb-4 text-center">
+                        <i class="fas fa-search-location"></i> تتبع حالة الفاتورة
+                    </h3>
+                    
+                    <div class="tracking-section mb-4">
+                        <div class="row">
+                            <div class="col-md-8 mx-auto">
+                                <div class="input-group input-group-lg">
+                                    <input type="text" class="form-control" id="trackSubNumber" 
+                                           placeholder="أدخل رقم الاشتراك للمتابعة">
+                                    <button class="btn btn-warning" onclick="trackInvoice()">
+                                        <i class="fas fa-search"></i> بحث
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="trackingResult" class="hidden">
+                        <!-- ستظهر نتيجة التتبع هنا -->
+                    </div>
+                    
+                    <div id="noTrackingResult" class="text-center py-5 hidden">
+                        <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                        <h4 class="text-muted">أدخل رقم الاشتراك للبحث عن حالة الفاتورة</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم تسجيل الدخول للمالك -->
+        <div id="adminLoginSection" class="hidden">
+            <div class="card card-custom">
+                <div class="card-body p-5 text-center">
+                    <h3 class="mb-4"><i class="fas fa-lock"></i> دخول المالك</h3>
+                    <p class="text-muted">هذه المنطقة مخصصة لإدارة المؤسسة فقط</p>
+                    <input type="password" id="adminPassword" class="form-control form-control-lg mb-3" 
+                           placeholder="كلمة المرور" style="max-width: 400px; margin: 0 auto;">
+                    <button class="btn btn-dark btn-lg" onclick="loginAdmin()">
+                        <i class="fas fa-sign-in-alt"></i> دخول
+                    </button>
+                    <p class="mt-3 text-muted">كلمة المرور الافتراضية: <code>admin123</code></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة تحكم المالك -->
+        <div id="adminDashboard" class="hidden">
+            <div class="card card-custom mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0"><i class="fas fa-tachometer-alt"></i> لوحة تحكم المالك</h3>
+                        <div>
+                            <button class="btn btn-info me-2" onclick="exportToCSV()">
+                                <i class="fas fa-download"></i> تصدير تقرير Excel
+                            </button>
+                            <button class="btn btn-secondary" onclick="logoutAdmin()">
+                                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- إحصائيات سريعة -->
+            <div class="row mb-4" id="statsCards"></div>
+            
+            <!-- فلاتر -->
+            <div class="filter-section card card-custom mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="fw-bold">📅 بحث بالاسم أو رقم الاشتراك</label>
+                            <input type="text" id="searchText" class="form-control" 
+                                   placeholder="ابحث..." onkeyup="renderAdminTable()">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="fw-bold">📋 الحالة</label>
+                            <select id="filterStatus" class="form-select" onchange="renderAdminTable()">
+                                <option value="all">كل الحالات</option>
+                                <option value="pending">⏳ قيد المراجعة</option>
+                                <option value="approved">✅ مقبولة</option>
+                                <option value="rejected">❌ مرفوضة</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="fw-bold">🏢 الإدارة</label>
+                            <select id="filterDept" class="form-select" onchange="renderAdminTable()">
+                                <option value="all">كل الإدارات</option>
+                                <option value="الجمهورية">🗞️ الجمهورية</option>
+                                <option value="الشرقية">📰 الشرقية</option>
+                                <option value="المصرية">📋 المصرية</option>
+                                <option value="التوزيع">🚚 التوزيع</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="fw-bold">📊 عرض</label>
+                            <select id="filterView" class="form-select" onchange="renderAdminTable()">
+                                <option value="all">كل الفواتير</option>
+                                <option value="today">اليوم</option>
+                                <option value="week">آخر 7 أيام</option>
+                                <option value="month">آخر 30 يوم</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="fw-bold">🔔 إجراءات</label>
+                            <div>
+                                <button class="btn btn-outline-danger btn-sm" onclick="clearAllData()">
+                                    <i class="fas fa-trash"></i> حذف كل البيانات
+                                </button>
+                                <button class="btn btn-outline-success btn-sm" onclick="approveAll()">
+                                    <i class="fas fa-check-double"></i> قبول الكل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- جدول الفواتير -->
+            <div class="card card-custom">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>الاسم</th>
+                                    <th>رقم الاشتراك</th>
+                                    <th>الهاتف</th>
+                                    <th>الإدارة</th>
+                                    <th>الصورة</th>
+                                    <th>المبلغ (ج.م)</th>
+                                    <th>الحالة</th>
+                                    <th>التاريخ</th>
+                                    <th>إشعار</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- إدارة البيانات ----------
+        const STORAGE_KEY = 'invoices_app_data_v3';
+        const NOTIFICATIONS_KEY = 'invoices_notifications_v3';
+        const ADMIN_PASSWORD = 'admin123';
+
+        function getInvoices() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+
+        function saveInvoices(invoices) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(invoices));
+        }
+
+        function getNotifications() {
+            return JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY) || '[]');
+        }
+
+        function saveNotifications(notifications) {
+            localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifications));
+        }
+
+        function addNotification(subNumber, type, message) {
+            const notifications = getNotifications();
+            notifications.unshift({
+                id: Date.now(),
+                subNumber: subNumber,
+                type: type, // 'approved', 'rejected', 'pending'
+                message: message,
+                date: new Date().toISOString(),
+                read: false
+            });
+            saveNotifications(notifications);
+        }
+
+        function getUserNotifications(subNumber) {
+            return getNotifications().filter(n => n.subNumber === subNumber);
+        }
+
+        function getUnreadNotifications(subNumber) {
+            return getUserNotifications(subNumber).filter(n => !n.read).length;
+        }
+
+        function markNotificationsAsRead(subNumber) {
+            const notifications = getNotifications();
+            notifications.forEach(n => {
+                if (n.subNumber === subNumber) {
+                    n.read = true;
+                }
+            });
+            saveNotifications(notifications);
+        }
+
+        function showMessage(msg, type = 'success') {
+            const box = document.getElementById('messageBox');
+            box.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${msg}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>`;
+            setTimeout(() => box.innerHTML = '', 5000);
+        }
+
+        function showToastNotification(title, message, type = 'info') {
+            const toast = document.getElementById('notificationToast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            
+            // تحديد لون الإشعار
+            toast.className = `toast notification-toast`;
+            if (type === 'success') {
+                toast.classList.add('bg-success', 'text-white');
+            } else if (type === 'danger') {
+                toast.classList.add('bg-danger', 'text-white');
+            } else if (type === 'warning') {
+                toast.classList.add('bg-warning');
+            }
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notificationToast').classList.add('hidden');
+        }
+
+        function showSection(sectionId) {
+            const sections = ['userFormSection', 'trackingSection', 'adminLoginSection', 'adminDashboard'];
+            sections.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            if (sectionId === 'trackingSection') {
+                document.getElementById('trackingResult').classList.add('hidden');
+                document.getElementById('noTrackingResult').classList.remove('hidden');
+                document.getElementById('trackSubNumber').value = '';
+            }
+        }
+
+        // ---------- معاينة الملف ----------
+        document.getElementById('invoiceImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('filePreview');
+            const fileName = document.getElementById('fileName');
+            if (file) {
+                preview.style.display = 'block';
+                fileName.textContent = `${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        // ---------- إرسال الفاتورة ----------
+        document.getElementById('invoiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('invoiceImage');
+            const file = fileInput.files[0];
+            
+            if (!file) return showMessage('❌ الرجاء رفع صورة الفاتورة', 'danger');
+            if (file.size > 5 * 1024 * 1024) return showMessage('❌ حجم الملف أكبر من 5 ميغابايت', 'danger');
+
+            const subNumber = document.getElementById('subNumber').value.trim();
+            const fullName = document.getElementById('fullName').value.trim();
+            const department = document.getElementById('department').value;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const invoice = {
+                    id: Date.now(),
+                    fullName: fullName,
+                    subNumber: subNumber,
+                    phone: document.getElementById('phone').value.trim(),
+                    department: department,
+                    imageData: event.target.result,
+                    imageName: file.name,
+                    amount: null,
+                    status: 'pending',
+                    submittedAt: new Date().toISOString()
+                };
+                
+                const invoices = getInvoices();
+                invoices.unshift(invoice);
+                saveInvoices(invoices);
+                
+                // إضافة إشعار بالإرسال
+                addNotification(subNumber, 'pending', 
+                    `تم استلام فاتورتك بنجاح - ${fullName} - ${department}. سيتم مراجعتها قريباً.`);
+                
+                document.getElementById('invoiceForm').reset();
+                document.getElementById('filePreview').style.display = 'none';
+                document.getElementById('successMessage').classList.remove('hidden');
+                document.getElementById('invoiceForm').classList.add('hidden');
+                document.getElementById('trackingNumber').textContent = subNumber;
+                
+                showToastNotification('✅ تم الإرسال', 
+                    `تم استلام فاتورة ${fullName} بنجاح`, 'success');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ---------- تتبع الفاتورة ----------
+        function trackInvoice() {
+            const subNumber = document.getElementById('trackSubNumber').value.trim();
+            const resultDiv = document.getElementById('trackingResult');
+            const noResultDiv = document.getElementById('noTrackingResult');
+            
+            if (!subNumber) {
+                showMessage('❌ الرجاء إدخال رقم الاشتراك', 'warning');
+                return;
+            }
+
+            const invoices = getInvoices().filter(inv => inv.subNumber === subNumber);
+            const notifications = getUserNotifications(subNumber);
+            const unreadCount = getUnreadNotifications(subNumber);
+            
+            if (invoices.length === 0) {
+                resultDiv.classList.add('hidden');
+                noResultDiv.classList.remove('hidden');
+                noResultDiv.innerHTML = `
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">لا توجد فاتورة بهذا الرقم</h4>
+                    <p>رقم الاشتراك: ${subNumber}</p>
+                    <button class="btn btn-primary" onclick="showSection('userFormSection')">
+                        <i class="fas fa-upload"></i> إرسال فاتورة جديدة
+                    </button>
+                `;
+                return;
+            }
+
+            // تعليم الإشعارات كمقروءة
+            markNotificationsAsRead(subNumber);
+            
+            const latestInvoice = invoices[0];
+            let statusHTML = '';
+            
+            // حالة الفاتورة
+            const statusMap = {
+                'pending': { icon: '⏳', text: 'قيد المراجعة', color: 'warning', desc: 'تم استلام فاتورتك وهي قيد المراجعة من قبل الإدارة' },
+                'approved': { icon: '✅', text: 'مقبولة', color: 'success', desc: 'تم قبول فاتورتك وتأكيد الدفع' },
+                'rejected': { icon: '❌', text: 'مرفوضة', color: 'danger', desc: 'تم رفض الفاتورة. يرجى التواصل مع الإدارة للمزيد من التفاصيل' }
+            };
+            
+            const currentStatus = statusMap[latestInvoice.status];
+            
+            resultDiv.innerHTML = `
+                <div class="card">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <h3>${currentStatus.icon} حالة الفاتورة: 
+                                <span class="badge bg-${currentStatus.color} status-badge">${currentStatus.text}</span>
+                            </h3>
+                            <p class="text-muted">${currentStatus.desc}</p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-user"></i> معلومات المشترك</h5>
+                                        <table class="table table-borderless">
+                                            <tr><td><strong>الاسم:</strong></td><td>${latestInvoice.fullName}</td></tr>
+                                            <tr><td><strong>رقم الاشتراك:</strong></td><td>${latestInvoice.subNumber}</td></tr>
+                                            <tr><td><strong>الهاتف:</strong></td><td>${latestInvoice.phone}</td></tr>
+                                            <tr><td><strong>الإدارة:</strong></td><td>${latestInvoice.department}</td></tr>
+                                            <tr><td><strong>تاريخ الإرسال:</strong></td><td>${new Date(latestInvoice.submittedAt).toLocaleDateString('ar-EG')}</td></tr>
+                                            ${latestInvoice.amount ? `<tr><td><strong>المبلغ:</strong></td><td>${latestInvoice.amount} ج.م</td></tr>` : ''}
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-bell"></i> الإشعارات 
+                                            ${unreadCount > 0 ? `<span class="badge bg-danger">${unreadCount} جديد</span>` : ''}
+                                        </h5>
+                                        <div class="notifications-list" style="max-height: 300px; overflow-y: auto;">
+                                            ${notifications.length > 0 ? notifications.map(n => `
+                                                <div class="alert alert-${n.type === 'approved' ? 'success' : n.type === 'rejected' ? 'danger' : 'info'} mb-2">
+                                                    <small><i class="fas fa-clock"></i> ${new Date(n.date).toLocaleString('ar-EG')}</small>
+                                                    <br>${n.message}
+                                                </div>
+                                            `).join('') : '<p class="text-muted">لا توجد إشعارات حتى الآن</p>'}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary" onclick="showSection('userFormSection')">
+                                <i class="fas fa-upload"></i> إرسال فاتورة جديدة
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="trackInvoice()">
+                                <i class="fas fa-sync-alt"></i> تحديث الحالة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            resultDiv.classList.remove('hidden');
+            noResultDiv.classList.add('hidden');
+            
+            // إظهار إشعار للمستخدم
+            if (unreadCount > 0) {
+                showToastNotification('🔔 تنبيه', 
+                    `لديك ${unreadCount} إشعار جديد لحالة فاتورتك`, 'warning');
+            }
+        }
+
+        // ---------- المصادقة ----------
+        function loginAdmin() {
+            const pwd = document.getElementById('adminPassword').value;
+            if (pwd === ADMIN_PASSWORD) {
+                showSection('adminDashboard');
+                renderStatsCards();
+                renderAdminTable();
+                document.getElementById('adminPassword').value = '';
+            } else {
+                showMessage('❌ كلمة المرور غير صحيحة', 'danger');
+            }
+        }
+
+        function logoutAdmin() {
+            showSection('userFormSection');
+        }
+
+        // ---------- الإحصائيات ----------
+        function renderStatsCards() {
+            const invoices = getInvoices();
+            const total = invoices.length;
+            const approved = invoices.filter(inv => inv.status === 'approved').length;
+            const pending = invoices.filter(inv => inv.status === 'pending').length;
+            const rejected = invoices.filter(inv => inv.status === 'rejected').length;
+            const totalAmount = invoices
+                .filter(inv => inv.status === 'approved' && inv.amount)
+                .reduce((sum, inv) => sum + parseFloat(inv.amount), 0);
+
+            const today = new Date().toDateString();
+            const todayInvoices = invoices.filter(inv => 
+                new Date(inv.submittedAt).toDateString() === today
+            ).length;
+
+            document.getElementById('statsCards').innerHTML = `
+                <div class="col-md-2">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body text-center">
+                            <h6>📬 الكل</h6>
+                            <h3>${total}</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <h6>✅ مقبولة</h6>
+                            <h3>${approved}</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body text-center">
+                            <h6>⏳ مراجعة</h6>
+                            <h3>${pending}</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body text-center">
+                            <h6>❌ مرفوضة</h6>
+                            <h3>${rejected}</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                            <h6>💰 المحصل</h6>
+                            <h3>${totalAmount.toFixed(0)}</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="card bg-secondary text-white">
+                        <div class="card-body text-center">
+                            <h6>📅 اليوم</h6>
+                            <h3>${todayInvoices}</h3>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ---------- عرض جدول الإدارة ----------
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            const filterStatus = document.getElementById('filterStatus').value;
+            const filterDept = document.getElementById('filterDept').value;
+            const filterView = document.getElementById('filterView').value;
+            const searchText = document.getElementById('searchText').value.toLowerCase();
+            
+            let invoices = getInvoices();
+
+            // تطبيق فلتر الوقت
+            if (filterView === 'today') {
+                const today = new Date().toDateString();
+                invoices = invoices.filter(inv => new Date(inv.submittedAt).toDateString() === today);
+            } else if (filterView === 'week') {
+                const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+                invoices = invoices.filter(inv => new Date(inv.submittedAt) >= weekAgo);
+            } else if (filterView === 'month') {
+                const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+                invoices = invoices.filter(inv => new Date(inv.submittedAt) >= monthAgo);
+            }
+
+            // تطبيق باقي الفلاتر
+            if (filterStatus !== 'all') {
+                invoices = invoices.filter(inv => inv.status === filterStatus);
+            }
+            if (filterDept !== 'all') {
+                invoices = invoices.filter(inv => inv.department === filterDept);
+            }
+            if (searchText) {
+                invoices = invoices.filter(inv => 
+                    inv.fullName.toLowerCase().includes(searchText) ||
+                    inv.subNumber.toLowerCase().includes(searchText) ||
+                    inv.phone.includes(searchText)
+                );
+            }
+
+            tbody.innerHTML = '';
+            
+            if (invoices.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="11" class="text-center py-4">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <h5>📭 لا توجد فواتير مطابقة للبحث</h5></td></tr>`;
+                return;
+            }
+
+            invoices.forEach((inv, index) => {
+                const imgTag = inv.imageData 
+                    ? `<img src="${inv.imageData}" class="invoice-img" 
+                         onclick="window.open('${inv.imageData}')" 
+                         title="${inv.imageName || 'اضغط للتكبير'}">`
+                    : '<span class="text-muted">لا يوجد</span>';
+                
+                const statusBadge = {
+                    pending: '<span class="badge bg-warning status-badge">⏳ قيد المراجعة</span>',
+                    approved: '<span class="badge bg-success status-badge">✅ مقبولة</span>',
+                    rejected: '<span class="badge bg-danger status-badge">❌ مرفوضة</span>'
+                }[inv.status] || '';
+
+                const amountInput = `<input type="number" step="0.01" 
+                    value="${inv.amount || ''}" 
+                    onchange="updateAmount(${inv.id}, this.value)" 
+                    class="form-control form-control-sm" 
+                    style="width:100px; display: inline-block;"
+                    placeholder="0.00"> ج.م`;
+
+                const date = new Date(inv.submittedAt).toLocaleDateString('ar-EG', {
+                    year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                const unreadCount = getUnreadNotifications(inv.subNumber);
+                const notificationIcon = unreadCount > 0 
+                    ? `<span class="notification-bell pulse" onclick="showUserNotifications('${inv.subNumber}')" title="${unreadCount} إشعار جديد">
+                        <i class="fas fa-bell text-warning"></i>
+                        <span class="notification-count">${unreadCount}</span>
+                       </span>`
+                    : `<span class="text-muted"><i class="fas fa-bell-slash"></i></span>`;
+
+                let actions = '';
+                if (inv.status === 'pending') {
+                    actions = `
+                        <button class="btn btn-sm btn-success mb-1" onclick="approveInvoice(${inv.id})">
+                            ✅ قبول
+                        </button>
+                        <button class="btn btn-sm btn-danger mb-1" onclick="rejectInvoice(${inv.id})">
+                            ❌ رفض
+                        </button>`;
+                } else {
+                    actions = `
+                        <button class="btn btn-sm btn-warning mb-1" onclick="changeStatus(${inv.id},'pending')">
+                            🔄 إعادة
+                        </button>`;
+                }
+                
+                actions += `<button class="btn btn-sm btn-outline-danger mt-1" onclick="deleteInvoice(${inv.id})">
+                    🗑️</button>`;
+
+                tbody.innerHTML += `
+                    <tr class="${inv.status === 'approved' ? 'table-success' : inv.status === 'rejected' ? 'table-danger' : ''}">
+                        <td>${index + 1}</td>
+                        <td><strong>${inv.fullName}</strong></td>
+                        <td>${inv.subNumber}</td>
+                        <td>${inv.phone}</td>
+                        <td><span class="badge bg-secondary">${inv.department}</span></td>
+                        <td>${imgTag}</td>
+                        <td>${amountInput}</td>
+                        <td>${statusBadge}</td>
+                        <td><small>${date}</small></td>
+                        <td class="text-center">${notificationIcon}</td>
+                        <td>${actions}</td>
+                    </tr>`;
+            });
+
+            renderStatsCards();
+        }
+
+        function approveInvoice(id) {
+            const invoices = getInvoices();
+            const inv = invoices.find(i => i.id === id);
+            if (inv) {
+                if (!inv.amount || inv.amount <= 0) {
+                    return showMessage('❌ الرجاء إدخال المبلغ قبل القبول', 'warning');
+                }
+                
+                inv.status = 'approved';
+                saveInvoices(invoices);
+                
+                // إضافة إشعار للمستخدم
+                addNotification(inv.subNumber, 'approved', 
+                    `✅ تم قبول فاتورتك بنجاح! المبلغ: ${inv.amount} ج.م - ${inv.department}`);
+                
+                renderAdminTable();
+                showMessage('✅ تم قبول الفاتورة وإرسال إشعار للمستخدم', 'success');
+            }
+        }
+
+        function rejectInvoice(id) {
+            const reason = prompt('سبب الرفض (اختياري):');
+            if (reason === null) return; // المستخدم ضغط إلغاء
+            
+            const invoices = getInvoices();
+            const inv = invoices.find(i => i.id === id);
+            if (inv) {
+                inv.status = 'rejected';
+                inv.rejectionReason = reason;
+                saveInvoices(invoices);
+                
+                // إضافة إشعار للمستخدم مع سبب الرفض
+                const rejectMessage = reason 
+                    ? `❌ تم رفض فاتورتك. السبب: ${reason}`
+                    : `❌ تم رفض فاتورتك. يرجى التواصل مع الإدارة`;
+                
+                addNotification(inv.subNumber, 'rejected', rejectMessage);
+                
+                renderAdminTable();
+                showMessage('❌ تم رفض الفاتورة وإرسال إشعار للمستخدم', 'warning');
+            }
+        }
+
+        function updateAmount(id, newAmount) {
+            const invoices = getInvoices();
+            const inv = invoices.find(i => i.id === id);
+            if (inv) {
+                inv.amount = newAmount === '' ? null : parseFloat(newAmount);
+                saveInvoices(invoices);
+                renderStatsCards();
+            }
+        }
+
+        function changeStatus(id, newStatus) {
+            const invoices = getInvoices();
+            const inv = invoices.find(i => i.id === id);
+            if (inv) {
+                inv.status = newStatus;
+                saveInvoices(invoices);
+                renderAdminTable();
+                
+                const statusMessages = {
+                    approved: '✅ تم قبول الفاتورة بنجاح',
+                    rejected: '❌ تم رفض الفاتورة',
+                    pending: '🔄 تم إعادة الفاتورة للمراجعة'
+                };
+                showMessage(statusMessages[newStatus], newStatus === 'rejected' ? 'warning' : 'info');
+            }
+        }
+
+        function deleteInvoice(id) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذه الفاتورة؟')) return;
+            
+            let invoices = getInvoices();
+            invoices = invoices.filter(inv => inv.id !== id);
+            saveInvoices(invoices);
+            renderAdminTable();
+            showMessage('🗑️ تم حذف الفاتورة بنجاح', 'warning');
+        }
+
+        function clearAllData() {
+            if (!confirm('⚠️ تحذير: سيتم حذف جميع الفواتير والإشعارات! هل أنت متأكد؟')) return;
+            if (!confirm('تأكيد نهائي: هل تريد حقاً مسح كل البيانات؟')) return;
+            
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(NOTIFICATIONS_KEY);
+            renderAdminTable();
+            showMessage('🗑️ تم حذف جميع البيانات بنجاح', 'danger');
+        }
+
+        function approveAll() {
+            const pendingInvoices = getInvoices().filter(inv => inv.status === 'pending');
+            
+            if (pendingInvoices.length === 0) {
+                return showMessage('⚠️ لا توجد فواتير معلقة للموافقة عليها', 'warning');
+            }
+            
+            if (!confirm(`⚠️ هل تريد قبول جميع الفواتير المعلقة (${pendingInvoices.length} فاتورة)؟`)) return;
+            
+            const invoices = getInvoices();
+            invoices.forEach(inv => {
+                if (inv.status === 'pending') {
+                    inv.status = 'approved';
+                    // إضافة إشعار لكل مستخدم
+                    addNotification(inv.subNumber, 'approved', 
+                        `✅ تم قبول فاتورتك بنجاح! ${inv.department}`);
+                }
+            });
+            
+            saveInvoices(invoices);
+            renderAdminTable();
+            showMessage(`✅ تم قبول ${pendingInvoices.length} فاتورة بنجاح`, 'success');
+        }
+
+        function showUserNotifications(subNumber) {
+            const notifications = getUserNotifications(subNumber);
+            markNotificationsAsRead(subNumber);
+            renderAdminTable();
+            
+            if (notifications.length > 0) {
+                const latestNotification = notifications[0];
+                showToastNotification('🔔 إشعار', latestNotification.message, 
+                    latestNotification.type === 'approved' ? 'success' : 
+                    latestNotification.type === 'rejected' ? 'danger' : 'info');
+            }
+        }
+
+        // ---------- تصدير CSV للتقارير ----------
+        function exportToCSV() {
+            const invoices = getInvoices().filter(inv => inv.status === 'approved');
+            
+            if (invoices.length === 0) {
+                return showMessage('⚠️ لا توجد فواتير مقبولة للتصدير', 'warning');
+            }
+
+            let csv = '\uFEFF';
+            csv += 'الاسم,رقم الاشتراك,رقم الهاتف,الإدارة,تاريخ الدفع,المبلغ (ج.م)\n';
+            
+            let total = 0;
+            const deptSummary = {};
+            
+            invoices.forEach(inv => {
+                const date = inv.submittedAt 
+                    ? new Date(inv.submittedAt).toLocaleDateString('ar-EG') 
+                    : '';
+                const amount = inv.amount || 0;
+                total += amount;
+                
+                const cleanName = `"${inv.fullName.replace(/"/g, '""')}"`;
+                const cleanSub = `"${inv.subNumber.replace(/"/g, '""')}"`;
+                const cleanPhone = `"${inv.phone.replace(/"/g, '""')}"`;
+                
+                csv += `${cleanName},${cleanSub},${cleanPhone},${inv.department},${date},${amount}\n`;
+                
+                // تجميع حسب الإدارة
+                if (!deptSummary[inv.department]) {
+                    deptSummary[inv.department] = { count: 0, total: 0 };
+                }
+                deptSummary[inv.department].count++;
+                deptSummary[inv.department].total += amount;
+            });
+            
+            csv += `"","","","","الإجمالي",${total}\n\n`;
+            csv += 'ملخص حسب الإدارة\n';
+            csv += 'الإدارة,عدد الفواتير,إجمالي المبلغ\n';
+            
+            for (const [dept, data] of Object.entries(deptSummary)) {
+                csv += `${dept},${data.count},${data.total}\n`;
+            }
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const now = new Date();
+            const filename = `تقرير_التحصيلات_${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2,'0')}-${now.getDate().toString().padStart(2,'0')}.csv`;
+            
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            
+            showMessage(`📥 تم تصدير التقرير بنجاح (${invoices.length} فاتورة - إجمالي: ${total} ج.م)`, 'success');
+        }
+
+        // ---------- تهيئة أولية ----------
+        window.onload = function() {
+            showSection('userFormSection');
+            
+            // التحقق من وجود إشعارات غير مقروءة عند التحميل
+            const urlParams = new URLSearchParams(window.location.search);
+            const trackSub = urlParams.get('track');
+            if (trackSub) {
+                showSection('trackingSection');
+                document.getElementById('trackSubNumber').value = trackSub;
+                trackInvoice();
+            }
+        };
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

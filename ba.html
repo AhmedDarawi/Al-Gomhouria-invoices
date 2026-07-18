@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="احجز استضافة هوستنجر النهاردة واستلم موقع تعريفي كامل لنشاطك مجاناً في 24 ساعة! وفر فلوسك وابدأ صح على النت مع أقوى عرض لتصميم المواقع.">
+    <title>وجودك ع النت مش رفاهية.. وجودك بقى ضرورة!</title>
+    
+    <!-- استدعاء خط Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات عامة */
+        :root {
+            --primary-color: #673ab7; /* لون بنفسجي احترافي */
+            --secondary-color: #ff5722; /* لون برتقالي لفت الانتباه للأزرار */
+            --text-color: #333;
+            --bg-color: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #e64a19;
+            color: #fff;
+        }
+
+        /* قسم البداية Hero Section */
+        .hero {
+            background-color: #fff;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* الأقسام الداخلية */
+        section {
+            padding: 50px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .white-bg {
+            background-color: #fff;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-right: 30px;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "✅";
+            position: absolute;
+            right: 0;
+            top: 2px;
+        }
+
+        /* النموذج التفاعلي */
+        .interactive-section {
+            text-align: center;
+            background-color: #eef2f3;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .option-btn {
+            background-color: #fff;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .option-btn:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .response-box {
+            display: none;
+            background-color: #fff;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-right: 5px solid var(--secondary-color);
+            text-align: right;
+        }
+
+        .form-group {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-group input {
+            padding: 12px;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        /* الأسئلة الشائعة */
+        .faq h3 {
+            color: #222;
+            margin-bottom: 5px;
+        }
+        
+        .faq p {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        /* آراء العملاء */
+        .testimonial-box {
+            background-color: #f1f8e9;
+            padding: 30px;
+            border-radius: 8px;
+            font-style: italic;
+            border-right: 5px solid #8bc34a;
+            margin: 20px 0;
+        }
+
+        /* الندرة والإلحاح */
+        .scarcity {
+            text-align: center;
+            background-color: #fff3e0;
+            border: 2px dashed #ff9800;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        .scarcity h2 {
+            color: #d84315;
+        }
+
+        /* متجاوب مع الموبايل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .interactive-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1>وجودك ع النت مش رفاهية.. وجودك بقى ضرورة!</h1>
+            <p><strong>عايز موقع شيك لنشاطك ببلاش؟ ابدأ صح ووفّر آلاف الجنيهات!</strong><br>
+            احجز استضافتك من "هوستنجر" النهاردة، وخد موقع تعريفي كامل (صفحة واحدة) متصمم على الفرازة، شغال ومربوط بالدومين بتاعك في 24 ساعة بس.. ومجاناً!</p>
+            <a href="#interactive" class="btn">اختار عرضك وابدأ دلوقتي</a>
+        </div>
+    </header>
+
+    <!-- المشكلة -->
+    <section class="container pain-points">
+        <h2>ليه تدفع كتير وتوجع دماغك؟</h2>
+        <p>لو فكرت تعمل موقع لنشاطك، أكيد خبطت في المشاكل دي:</p>
+        <ul>
+            <li><strong>الأسعار الخيالية:</strong> شركات البرمجة بتطلب أرقام فلكية عشان تعملك موقع بسيط.</li>
+            <li><strong>التعقيد التقني:</strong> تفاصيل زي الدومين، الاستضافة، وشهادات الأمان معقدة وبتاخد وقت طويل جداً لو حاولت تعملها بنفسك.</li>
+            <li><strong>خسارة العملاء:</strong> عملاؤك بيدوروا عليك أونلاين، ولو ملقوش ليك موقع احترافي وشيك، بيروحوا للمنافسين فوراً.</li>
+        </ul>
+    </section>
+
+    <!-- الحل والعرض -->
+    <section class="white-bg">
+        <div class="container offer">
+            <h2>الحل عندنا.. وفر فلوسك واستلم موقعك على الجاهز!</h2>
+            <p>كل اللي عليك تعمله إنك تشتري خطة استضافة سنوية من "هوستنجر" من خلال الرابط بتاعنا (اللي هي أصلاً أسرع وأوفر استضافة). وأول ما تشتري، إحنا بنستلم الشغل ونعملك الآتي <strong>مجاناً 100%</strong>:</p>
+            <ul>
+                <li>تركيب ووردبريس بالكامل على استضافتك.</li>
+                <li>ربط الدومين وتفعيل شهادة الأمان (SSL) عشان موقعك يكون آمن.</li>
+                <li>تثبيت قالب احترافي شيك جداً، متجاوب وبيفتح على الموبايل زي الطلقة.</li>
+                <li>تصميم صفحة رئيسية كاملة بتضم (مين إحنا، خدماتنا، تواصل معانا، ونموذج اتصال).</li>
+            </ul>
+            <p><strong>من الآخر، هنسلمك الموقع شغال ونضيف، وجاهز تستقبل عليه عملائك في خلال 24 ساعة بس!</strong></p>
+        </div>
+    </section>
+
+    <!-- النموذج التفاعلي -->
+    <section id="interactive" class="container interactive-section">
+        <h2>حدد طلبك.. إنت محتاج إيه بالظبط؟</h2>
+        <p>اضغط على الاختيار اللي يناسبك لتفاصيل أكتر</p>
+        
+        <div class="options-grid">
+            <button class="option-btn" onclick="showResponse('free')">عايز صفحة تعريفية بسيطة (مجاناً)</button>
+            <button class="option-btn" onclick="showResponse('store')">عايز متجر إلكتروني (سعر خاص)</button>
+            <button class="option-btn" onclick="showResponse('lms')">عايز منصة تعليمية (سعر خاص)</button>
+            <button class="option-btn" onclick="showResponse('custom')">عندي فكرة تانية (عرض مخصص)</button>
+        </div>
+
+        <!-- الردود الفورية -->
+        <div id="resp-free" class="response-box">
+            <h3>يا هلا بيك! عرضك جاهز.</h3>
+            <p>كل اللي عليك تدوس على الزرار تحت تشتري استضافة هوستنجر، وابعتهالي في رسالة، وخلال 24 ساعة موقعك هيكون لايف!</p>
+            <a href="YOUR_AFFILIATE_LINK_HERE" class="btn" target="_blank">شراء استضافة هوستنجر</a>
+        </div>
+
+        <div id="resp-store" class="response-box">
+            <h3>اختيار ممتاز!</h3>
+            <p>عشان تبيع صح محتاج متجر متكامل. اشتري الاستضافة من رابطنا، وهنعملك خصم جامد جداً على برمجة وتصميم المتجر الإلكتروني. سيب بياناتك وهنكلمك فوراً نتفق على التفاصيل!</p>
+            <form action="#" class="form-group">
+                <input type="text" placeholder="الاسم" required>
+                <input type="tel" placeholder="رقم الهاتف" required>
+                <button type="submit" class="btn">ابعتلي التفاصيل</button>
+            </form>
+        </div>
+
+        <div id="resp-lms" class="response-box">
+            <h3>عاش جداً! المنصات ملعبنا.</h3>
+            <p>هنظبطلك منصة ترفع عليها فيديوهاتك وتقبل الدفع أونلاين بسعر "حرق" لو حجزت استضافتك من خلالنا. سيب بياناتك وهنتواصل معاك نحدد المطلوب بالظبط!</p>
+            <form action="#" class="form-group">
+                <input type="text" placeholder="الاسم" required>
+                <input type="tel" placeholder="رقم الهاتف" required>
+                <button type="submit" class="btn">ابعتلي التفاصيل</button>
+            </form>
+        </div>
+
+        <div id="resp-custom" class="response-box">
+            <h3>ولا يهمك، إحنا بتوع الصعب!</h3>
+            <p>اكتبلنا فكرتك في كلمتين وسيب رقمك، وهنكلمك نقدم لك عرض سعر مخصص على مقاسك بالظبط.</p>
+            <form action="#" class="form-group">
+                <input type="text" placeholder="الفكرة باختصار" required>
+                <input type="tel" placeholder="رقم الهاتف" required>
+                <button type="submit" class="btn">ابعتلي التفاصيل</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- خطوات العمل -->
+    <section class="white-bg">
+        <div class="container steps">
+            <h2>هنبدأ إزاي؟ 3 خطوات بس!</h2>
+            <ul>
+                <li><strong>1. اشتري الاستضافة:</strong> ادخل على رابطنا واشتري خطة هوستنجر اللي تناسبك (هتاخد دومين مجاني معاهم).</li>
+                <li><strong>2. ابعتلنا التفاصيل:</strong> صوّر شاشة تأكيد الدفع وابعتها لينا مع بيانات نشاطك (اللوجو، شوية صور، ومعلومات التواصل).</li>
+                <li><strong>3. استلم موقعك:</strong> استريح إنت، وخلال 24 ساعة هنبعتلك رابط موقعك وهو لايف وشغال 100%.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="container faq">
+        <h2>أسئلة بتدور في دماغك (وإجاباتها من الآخر)</h2>
+        
+        <h3>س: هو العرض ده بجد ببلاش ولا في مصاريف مستخبية؟</h3>
+        <p>ج: ببلاش تماماً! إحنا بناخد عمولتنا من شركة هوستنجر لما إنت بتشتري من الرابط بتاعنا، فإنت مش بتدفع لينا ولا مليم زيادة على تصميم الصفحة التعريفية.</p>
+
+        <h3>س: طيب لو احتجت أعدل حاجة في الموقع بعدين؟</h3>
+        <p>ج: الموقع بتاعك هيكون مبني على ووردبريس، يعني لوحة تحكم سهلة جداً تقدر تعدل منها براحتك، وهنديلك فكرة سريعة تشتغل عليها إزاي.</p>
+
+        <h3>س: هوستنجر دي شركة كويسة؟</h3>
+        <p>ج: من أحسن وأسرع شركات الاستضافة في العالم حالياً، وأسعارها ممتازة جداً مقارنة بأي شركة تانية، وكمان بتديك دومين مجاني أول سنة!</p>
+
+        <h3>س: لو عايز أعمل متجر أو منصة كورسات، العرض المجاني ينفعني؟</h3>
+        <p>ج: العرض المجاني للصفحة التعريفية (One Page) بس. لكن لو محتاج متجر أو منصة، بمجرد ما تشتري الاستضافة من رابطنا، هنديلك سعر خاص جداً لتصميم المتجر أو المنصة مش هتلاقيه بره.</p>
+    </section>
+
+    <!-- شهادات العملاء -->
+    <section class="white-bg">
+        <div class="container testimonials">
+            <h2>ناس جربت ومبسوطة!</h2>
+            <div class="testimonial-box">
+                "بصراحة مكنتش مصدق إن ممكن أعمل موقع لعيادة أسنان بالسعر ده وبالسرعة دي. اشتريت الاستضافة وتاني يوم لقيت الموقع شغال وشكله شيك جداً. شكراً بجد على الاحترافية والمصداقية، الشغل عالي والموقع بيفتح بسرعة على الموبايل!"
+                <br><br><strong>- د. محمود (طبيب أسنان)</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- الضمان والإلحاح والندرة -->
+    <section class="container">
+        <div class="scarcity">
+            <h2>مستني إيه؟ العرض ده لفترة محدودة!</h2>
+            <p>عشان بنعمل الشغل ده بإيدينا وبياخد وقت ومجهود عشان يطلع مظبوط، مقدرش أستلم أكتر من <strong>10 مواقع في الشهر</strong> بنفس العرض المجاني. الأماكن بتخلص بسرعة، اقفش فرصتك النهاردة قبل ما نقفل باب الحجز!</p>
+            <br>
+            <a href="#interactive" class="btn">عايز أبدأ وأحجز موقعي المجاني</a>
+        </div>
+    </section>
+
+    <!-- سكربت تفاعل النموذج -->
+    <script>
+        function showResponse(id) {
+            // إخفاء جميع الردود أولاً
+            var boxes = document.querySelectorAll('.response-box');
+            boxes.forEach(function(box) {
+                box.style.display = 'none';
+            });
+            
+            // إظهار الرد المطلوب
+            document.getElementById('resp-' + id).style.display = 'block';
+        }
+    </script>
+</body>
+</html>

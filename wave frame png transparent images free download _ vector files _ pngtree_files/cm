@@ -1,0 +1,9 @@
+<html>
+<head><title>Pixels</title></head>
+<body>
+<script>if("browsingTopics"in document&&document.featurePolicy.allowsFeature("browsing-topics"))document.browsingTopics()</script>
+
+<img src="https://cm.g.doubleclick.net/pixel?google_nid=openx&google_hm=Y2FmYWFjZWYtNjc2Ny0yOWM0LWM5NDktZmVjYmQwZmNjZGQ4"><img src="https://cm.g.doubleclick.net/pixel?google_nid=openx&google_cm&google_sc"><img src="https://cm.g.doubleclick.net/pixel?google_nid=openx&google_hm=Y2FmYWFjZWYtNjc2Ny0yOWM0LWM5NDktZmVjYmQwZmNjZGQ4"><img src="https://match.adsrvr.org/track/cmf/openx?oxid=e6957f25-ae10-7760-dca9-a4721a1e03b8&gdpr=0"><img src="https://cms.quantserve.com/pixel/p-25CIknq_eSg16.gif?idmatch=0&gdpr=0"><img src="https://c1.adform.net/serving/cookie/match?party=22"><img src="https://creativecdn.com/cm-notify?pi=openx&gdpr=0">
+
+</body>
+</html>
